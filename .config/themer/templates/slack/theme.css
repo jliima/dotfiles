@@ -565,12 +565,35 @@ samp,
   border-radius: {{ shape.radius-sm | px }} !important;
   color: {{ text }} !important;
 }
+/* The message box keeps every line of a code block as its own .ql-code-block sibling, so the box is drawn per run:
+   sides on every line, the top on the first line of a run and the bottom on the last. */
 .c-texty_input .ql-editor .ql-code-block,
 .c-texty_input_unstyled__container .ql-editor .ql-code-block {
-  padding: 8px 12px !important;
-  margin: 4px 0 !important;
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 12px !important;
+  margin: 0 !important;
 }
-/* The message box draws one block as a first line, middle lines and a footer; one box is enough here. */
+.c-texty_input .ql-editor > .ql-code-block:first-child,
+.c-texty_input .ql-editor > :not(.ql-code-block) + .ql-code-block,
+.c-texty_input_unstyled__container .ql-editor > .ql-code-block:first-child,
+.c-texty_input_unstyled__container .ql-editor > :not(.ql-code-block) + .ql-code-block {
+  border-top: 1px solid {{ line }} !important;
+  border-top-left-radius: {{ shape.radius-sm | px }} !important;
+  border-top-right-radius: {{ shape.radius-sm | px }} !important;
+  padding-top: 8px !important;
+  margin-top: 4px !important;
+}
+.c-texty_input .ql-editor > .ql-code-block:not(:has(+ .ql-code-block)),
+.c-texty_input_unstyled__container .ql-editor > .ql-code-block:not(:has(+ .ql-code-block)) {
+  border-bottom: 1px solid {{ line }} !important;
+  border-bottom-left-radius: {{ shape.radius-sm | px }} !important;
+  border-bottom-right-radius: {{ shape.radius-sm | px }} !important;
+  padding-bottom: 8px !important;
+  margin-bottom: 4px !important;
+}
+/* Slack's footer under each line is not needed with the box above. */
 .c-texty_input .ql-editor .ql-code-block:after,
 .c-texty_input_unstyled__container .ql-editor .ql-code-block:after {
   display: none !important;
